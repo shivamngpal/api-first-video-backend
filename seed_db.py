@@ -31,29 +31,30 @@ def seed_database():
     deleted_count = db.videos.delete_many({}).deleted_count
     print(f"🧹 Cleaned up {deleted_count} existing video(s)")
     
-    # Sample video data with real YouTube IDs
+    # Sample video data with VERIFIED public YouTube IDs
+    # Using popular, definitely available videos
     videos = [
         {
-            "title": "Building a Startup",
-            "description": "Lessons from YC",
-            "youtube_id": "CBYhVcO4Wds",
-            "thumbnail_url": "https://img.youtube.com/vi/CBYhVcO4Wds/hqdefault.jpg",
+            "title": "Learn React in 30 Minutes",
+            "description": "Quick React tutorial for beginners",
+            "youtube_id": "hQAHSlTtcmY",  # Web Dev Simplified - React tutorial
+            "thumbnail_url": "https://img.youtube.com/vi/hQAHSlTtcmY/hqdefault.jpg",
             "is_active": True,
             "created_at": datetime.utcnow()
         },
         {
-            "title": "React Native in 100 Seconds",
-            "description": "Quick overview of RN",
-            "youtube_id": "gvkqT_Uoahw",
-            "thumbnail_url": "https://img.youtube.com/vi/gvkqT_Uoahw/hqdefault.jpg",
+            "title": "Python in 100 Seconds",
+            "description": "Fast overview of Python programming",
+            "youtube_id": "x7X9w_GIm1s",  # Fireship - Python in 100 seconds
+            "thumbnail_url": "https://img.youtube.com/vi/x7X9w_GIm1s/hqdefault.jpg",
             "is_active": True,
             "created_at": datetime.utcnow()
         },
         {
-            "title": "Flask API Tutorial",
-            "description": "Learn Flask fast",
-            "youtube_id": "qr53Qk8QZ04",
-            "thumbnail_url": "https://img.youtube.com/vi/qr53Qk8QZ04/hqdefault.jpg",
+            "title": "MongoDB in 100 Seconds",
+            "description": "Quick intro to MongoDB NoSQL database",
+            "youtube_id": "-bt_y4Loofg",  # Fireship - MongoDB in 100 seconds
+            "thumbnail_url": "https://img.youtube.com/vi/-bt_y4Loofg/hqdefault.jpg",
             "is_active": True,
             "created_at": datetime.utcnow()
         }
@@ -68,6 +69,7 @@ def seed_database():
     print("\n📹 Inserted Videos:")
     for i, video_id in enumerate(result.inserted_ids):
         print(f"   {i+1}. {videos[i]['title']} (ID: {video_id})")
+        print(f"      YouTube: https://youtube.com/watch?v={videos[i]['youtube_id']}")
     
     # Clean up
     client.close()
